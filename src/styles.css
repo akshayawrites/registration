@@ -1,0 +1,14 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+    padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: rgba(255, 225, 177, 0.571);
+  font-family: 'Roboto', sans-serif;
+}

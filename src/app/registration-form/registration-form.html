@@ -1,0 +1,61 @@
+<div class="content">
+  <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+    <!-- <h2 class="text-center">Create an Account</h2> -->
+     <h2 class="text-center"><i class="fas fa-user-plus"></i>  Create an Account</h2>
+
+    <div class="form-group">
+      <label for="name" class="form-label">Full Name</label>
+      <input type="text" id="name" formControlName="name" class="form-control" placeholder="Enter your name">
+    </div>
+
+    <div class="form-group">
+      <label for="email" class="form-label">Email Address</label>
+      <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter your email id">
+    </div>
+
+    <div class="form-group">
+      <label for="password" class="form-label">Password</label>
+      <input type="password" id="password" formControlName="password" class="form-control" placeholder="Enter password">
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword" class="form-label">Confirm Password</label>
+      <input type="password" id="confirmPassword" formControlName="confirmPassword" class="form-control" placeholder="Confirm password">
+    </div>
+
+    <div class="form-group">
+      <label for="gender" class="form-label">Gender</label>
+      <div class="genderChoice">
+        <input type="radio" id="female" value="female" formControlName="gender">
+        <label for="female">Female</label>
+        <input type="radio" id="male" value="male" formControlName="gender">
+        <label for="male">Male</label>
+        <input type="radio" id="others" value="others" formControlName="gender">
+        <label for="others">Others</label>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="country" class="form-label">Country</label>
+      <select class="form-select" id="country" formControlName="country">
+        <option value="" disabled>Choose country</option>
+        <option value="india">India</option>
+        <option value="usa">USA</option>
+        <option value="uk">UK</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <div>
+      <button class="btn btn-primary" type="submit" [disabled]="!registrationForm.valid">Register</button>
+    </div>
+  </form>
+</div>
+
+<!-- Custom Alert Modal -->
+<div *ngIf="showAlert" class="custom-modal">
+  <div class="modal-content">
+    <p>{{ alertMessage }}</p>
+    <button (click)="onCloseAlert()">OK</button>
+  </div>
+</div>
